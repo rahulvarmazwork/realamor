@@ -6,7 +6,7 @@
 
 **A 2D tile-based sandbox adventure** where you mine, craft, fish, farm, summon bosses, and explore living procedural worlds — solo or with up to 4 friends in real-time co-op.
 
-![REALAMOR — Landing](assets/landing.png)
+
 
 [![GitHub stars](https://img.shields.io/github/stars/rahulvarmazwork/realamor?style=flat-square&logo=github)](https://github.com/rahulvarmazwork/realamor/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/rahulvarmazwork/realamor?style=flat-square&logo=github)](https://github.com/rahulvarmazwork/realamor/forks)
@@ -70,19 +70,7 @@ You wake on the surface of a procedurally generated world. Above you: biomes, we
 
 ## 🎮 Screenshots & Gameplay
 
-### 🖼️ Authentic Screenshots
-
-| Landing page | Main menu |
-|:---:|:---:|
-| ![Landing page](assets/landing.png) | ![Main menu](assets/main-menu.png) |
-| *Play as Guest / Create Account / Sign In* | *Play Solo, Play Online, Friends, Settings, Missions, Achievements, Profile* |
-
-| Character creation | Gameplay |
-|:---:|:---:|
-| ![Character creation](assets/character-creation.png) | ![Gameplay](assets/gameplay.png) |
-| *Combat class, vanity outfit, appearance & color customization* | *Inventory, health/mana bars, hotbar, world exploration* |
-
-![Gameplay screenshot](assets/screenshot-5.png)
+*Screenshots coming soon — run `npm run dev` and capture your own gameplay to share!*
 
 ---
 
@@ -266,8 +254,6 @@ REALAMOR/
 ├── index.html                 # App shell (fonts, meta, #root)
 ├── vite.config.ts             # Vite + Tailwind + asset-copy plugins
 ├── package.json               # Scripts & dependencies
-├── assets/
-│   └── keyart.jpg             # README key art (meadow backdrop)
 ├── public/
 │   └── assets/aistudio/       # Generated art used by the game UI
 └── src/
