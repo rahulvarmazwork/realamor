@@ -6,7 +6,9 @@
 
 **A 2D tile-based sandbox adventure** where you mine, craft, fish, farm, summon bosses, and explore living procedural worlds — solo or with up to 4 friends in real-time co-op.
 
+### ▶️ [PLAY REALAMOR NOW](https://realamor.ai.studio)
 
+*No install needed — runs instantly in your browser.*
 
 [![GitHub stars](https://img.shields.io/github/stars/rahulvarmazwork/realamor?style=flat-square&logo=github)](https://github.com/rahulvarmazwork/realamor/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/rahulvarmazwork/realamor?style=flat-square&logo=github)](https://github.com/rahulvarmazwork/realamor/forks)
@@ -299,7 +301,7 @@ Open **http://localhost:3000** — the same process serves the API, WebSocket, a
 | Variable | Purpose |
 |---|---|
 | `PORT` | Server port (default `3000`) |
-| `APP_URL` | Public URL for self-referential links |
+| `APP_URL` | Public URL for self-referential links (e.g. `https://realamor.ai.studio`) |
 | `GEMINI_API_KEY` | Reserved for optional AI integrations (not required to play) |
 
 Copy `.env.example` → `.env` if you want to set them.
