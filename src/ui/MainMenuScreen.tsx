@@ -224,30 +224,30 @@ export function MainMenuScreen({
   }, []);
 
   return (
-    <div className="safe-top safe-bottom safe-x relative flex h-[100dvh] w-full flex-col items-center justify-start overflow-x-hidden overflow-y-auto bg-[#2b3759] px-4 pt-20 pb-10 text-white sm:justify-center sm:py-16">
-      <canvas ref={bgRef} className="fixed inset-0 h-full w-full" aria-hidden="true" />
+    <div className="mobile-scroll safe-top safe-bottom safe-x fixed inset-0 bg-[#2b3759] text-white">
+      <canvas ref={bgRef} className="pointer-events-none fixed inset-0 h-full w-full" aria-hidden="true" />
 
       {/* Top player profile strip */}
-      <div className="safe-top safe-x fixed inset-x-0 top-0 z-10 flex items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-3">
+      <div className="safe-top safe-x fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-2 bg-gradient-to-b from-[#17213d]/85 via-[#17213d]/45 to-transparent px-3 py-2 sm:px-4 sm:py-3">
         <button
           type="button"
           onClick={onOpenProfile}
-          className="clay-btn clay-hud-dock flex items-center gap-3 px-3 py-2 text-left"
+          className="clay-btn clay-hud-dock flex min-w-0 items-center gap-2.5 px-2.5 py-1.5 text-left sm:gap-3 sm:px-3 sm:py-2"
         >
           <div
             style={{ backgroundColor: avatar.bg }}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-white/40 text-lg shadow-inner"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-white/40 text-base shadow-inner sm:h-10 sm:w-10 sm:text-lg"
           >
             <span style={{ color: avatar.accent }}>{avatar.symbol}</span>
           </div>
-          <div>
-            <div className="flex items-center gap-2 font-display text-sm font-bold text-white">
-              <span>{user.username}</span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 font-display text-xs font-bold text-white sm:gap-2 sm:text-sm">
+              <span className="truncate">{user.username}</span>
               {user.isGuest && (
-                <span className="text-[11px] font-semibold text-amber-300">Guest</span>
+                <span className="shrink-0 text-[10px] font-semibold text-amber-300 sm:text-[11px]">Guest</span>
               )}
             </div>
-            <div className="font-mono-num text-[11px] text-slate-300">
+            <div className="font-mono-num truncate text-[10px] text-slate-300 sm:text-[11px]">
               Lv.{user.level} · {user.coins}g · {user.friendCode}
             </div>
           </div>
@@ -256,17 +256,19 @@ export function MainMenuScreen({
         <button
           type="button"
           onClick={onSignOut}
-          className="clay-btn clay-btn-stone flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold"
+          className="clay-btn clay-btn-stone flex shrink-0 items-center gap-1.5 px-3 py-2 text-xs font-bold sm:px-3.5"
         >
           <LogOut className="h-4 w-4" />
           <span className="hidden sm:inline">{t.signOut}</span>
         </button>
       </div>
 
-      {/* Classic stacked title menu layout (inspired by reference image 3) */}
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center">
-        {/* Chunky 3D-extruded logo */}
-        <div className="clay-float mb-8 text-center">
+      {/* Scrollable menu body */}
+      <div className="relative z-10 flex min-h-full w-full flex-col items-center px-4 pt-20 pb-8 sm:pt-24 sm:pb-10">
+        {/* Classic stacked title menu layout (inspired by reference image 3) */}
+        <div className="my-auto flex w-full max-w-md shrink-0 flex-col items-center">
+          {/* Chunky 3D-extruded logo */}
+          <div className="clay-float mb-5 text-center sm:mb-8">
           <div className="inline-flex items-center gap-3">
             <svg width="52" height="52" viewBox="0 0 44 44" aria-hidden="true" className="drop-shadow-[0_8px_14px_rgba(0,0,0,0.5)]">
               <rect x="4" y="8" width="36" height="32" rx="8" fill="#8b5a2b" stroke="#4f2f16" strokeWidth="3" />
@@ -363,12 +365,11 @@ export function MainMenuScreen({
         </div>
       </div>
 
-      {/* Quiet bottom corner caption */}
-      <div className="fixed bottom-3 left-4 z-10 text-xs font-bold text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
-        Realamor Sandbox Edition
-      </div>
-      <div className="fixed right-4 bottom-3 z-10 font-mono-num text-xs font-semibold text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
-        Up to 5 players per realm
+        {/* Non-overlapping footer caption inside scroll flow */}
+        <div className="mt-6 flex w-full max-w-md shrink-0 flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+          <span>Realamor Sandbox Edition</span>
+          <span className="font-mono-num font-semibold">Up to 5 players per realm</span>
+        </div>
       </div>
     </div>
   );

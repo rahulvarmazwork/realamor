@@ -26,7 +26,7 @@ export function AchievementsModal({ user, onClose }: AchievementsModalProps) {
           </button>
         </div>
 
-        <div className="veyloria-scroll min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="veyloria-scroll mobile-scroll min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
           <div className="grid gap-2.5 sm:grid-cols-2">
             {ACHIEVEMENTS.map((ach) => {
               const done = user.achievements.includes(ach.id);

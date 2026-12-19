@@ -77,7 +77,7 @@ export function InventoryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-xs"
+      className="safe-top safe-bottom safe-x fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-2.5 backdrop-blur-xs sm:p-3"
       onClick={onClose}
     >
       {/* Classic light stone-clay Inventory & Crafting window inspired by reference image 3 */}
@@ -116,7 +116,7 @@ export function InventoryModal({
         </div>
 
         {/* Body */}
-        <div className="realamor-scroll grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-2.5 sm:gap-4 sm:p-5 lg:grid-cols-[1.25fr_0.95fr]">
+        <div className="realamor-scroll mobile-scroll grid min-h-0 flex-1 grid-cols-1 gap-3 p-2.5 sm:gap-4 sm:p-5 lg:grid-cols-[1.25fr_0.95fr]">
           {/* Left: Equipment + 40-slot sunken clay bag */}
           <div className="flex flex-col gap-4">
             {/* Equipment row */}
@@ -249,7 +249,7 @@ export function InventoryModal({
           </div>
 
           {/* Right: Raised Crafting Workbench Panel */}
-          <div className="clay-inset-stone flex min-h-0 flex-col p-3">
+          <div className="clay-inset-stone flex flex-col p-3 lg:min-h-0">
             <div className="mb-2.5 flex items-center justify-between px-1">
               <div className="flex items-center gap-1.5 font-display text-base font-bold text-stone-800">
                 <Hammer className="h-4 w-4 text-amber-800" />
@@ -259,7 +259,7 @@ export function InventoryModal({
                 {stationSet.has('workbench') ? 'Workbench nearby' : 'Hand crafting'}
               </span>
             </div>
-            <div className="realamor-scroll flex flex-1 flex-col gap-2 overflow-y-auto pr-1">
+            <div className="realamor-scroll flex flex-col gap-2 pr-1 lg:mobile-scroll lg:flex-1 lg:overflow-y-auto">
               {RECIPES.map((recipe) => {
                 const outDef = getItemDef(recipe.outputItemId);
                 const hasStation = stationSet.has(recipe.station);

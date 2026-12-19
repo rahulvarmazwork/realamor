@@ -83,7 +83,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
 
   return (
     <div
-      className="safe-top safe-bottom safe-x relative flex h-[100dvh] w-full flex-col items-center justify-center overflow-x-hidden overflow-y-auto p-4 text-slate-900"
+      className="mobile-scroll safe-top safe-bottom safe-x fixed inset-0 text-slate-900"
       style={{
         background: 'linear-gradient(180deg, #5eaef2 0%, #8cd4f5 42%, #7cc45e 75%, #4d7e36 100%)',
       }}
@@ -105,28 +105,30 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
         className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#173052]/40 via-[#10243d]/30 to-[#0e1a2b]/65"
       />
 
-      {/* Floating carved-stone REALAMOR logo */}
-      <div className="clay-float relative z-10 mb-6 text-center">
-        <div className="mx-auto inline-flex items-center gap-3">
-          {/* Original miniature grass-block clay emblem */}
-          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" className="drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]">
-            <rect x="4" y="8" width="36" height="32" rx="8" fill="#8b5a2b" stroke="#4f2f16" strokeWidth="3" />
-            <rect x="4" y="6" width="36" height="15" rx="7" fill="#63d14b" stroke="#25611f" strokeWidth="3" />
-            <rect x="9" y="10" width="12" height="4" rx="2" fill="#a8f58a" opacity="0.7" />
-            <rect x="11" y="21" width="6" height="5" rx="2" fill="#63d14b" />
-            <rect x="27" y="20" width="7" height="6" rx="2" fill="#63d14b" />
-          </svg>
-          <h1 className="font-display clay-title-3d text-5xl font-bold tracking-wider sm:text-6xl">
-            REALAMOR
-          </h1>
-        </div>
-        <p className="mt-2 text-sm font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)]">
-          Explore · Build · Craft · Play with Friends
-        </p>
-      </div>
+      <div className="relative z-10 flex min-h-full w-full flex-col items-center p-3 py-6 sm:p-6">
+        <div className="my-auto flex w-full shrink-0 flex-col items-center">
+          {/* Floating carved-stone REALAMOR logo */}
+          <div className="clay-float mb-4 shrink-0 text-center sm:mb-6">
+            <div className="mx-auto inline-flex items-center gap-2.5 sm:gap-3">
+              {/* Original miniature grass-block clay emblem */}
+              <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true" className="shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] sm:h-11 sm:w-11">
+                <rect x="4" y="8" width="36" height="32" rx="8" fill="#8b5a2b" stroke="#4f2f16" strokeWidth="3" />
+                <rect x="4" y="6" width="36" height="15" rx="7" fill="#63d14b" stroke="#25611f" strokeWidth="3" />
+                <rect x="9" y="10" width="12" height="4" rx="2" fill="#a8f58a" opacity="0.7" />
+                <rect x="11" y="21" width="6" height="5" rx="2" fill="#63d14b" />
+                <rect x="27" y="20" width="7" height="6" rx="2" fill="#63d14b" />
+              </svg>
+              <h1 className="font-display clay-title-3d text-4xl font-bold tracking-wider sm:text-6xl">
+                REALAMOR
+              </h1>
+            </div>
+            <p className="mt-1.5 text-xs font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] sm:mt-2 sm:text-sm">
+              Explore · Build · Craft · Play with Friends
+            </p>
+          </div>
 
-      {/* Plump claymorphic welcome card */}
-      <div className="clay-panel-stone relative z-10 w-full max-w-md p-6">
+          {/* Plump claymorphic welcome card */}
+          <div className="clay-panel-stone w-full max-w-md shrink-0 p-4 sm:p-6">
         <div className="mb-4 text-center">
           <h2 className="font-display text-xl font-bold text-stone-800">
             {mode === 'choose' && 'Choose How to Play'}
@@ -387,6 +389,8 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             </button>
           </form>
         )}
+          </div>
+        </div>
       </div>
     </div>
   );

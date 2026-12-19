@@ -57,7 +57,7 @@ export function MissionsModal({ user, onUserUpdated, onClose }: MissionsModalPro
           {notice && <span className="text-[11px] font-medium text-[#57C995]">{notice}</span>}
         </div>
 
-        <div className="veyloria-scroll min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="veyloria-scroll mobile-scroll min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
           <div className="flex flex-col gap-2.5">
             {list.map((q) => {
               const current = q.metric === 'friendsCount' ? user.friends.length : user.stats[q.metric];

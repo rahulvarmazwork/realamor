@@ -293,7 +293,7 @@ export function SettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090d16]/75 p-2 backdrop-blur-xs sm:p-4"
+      className="safe-top safe-bottom safe-x fixed inset-0 z-50 flex items-center justify-center bg-[#090d16]/75 p-2 backdrop-blur-xs sm:p-4"
       onClick={onClose}
     >
       <div
@@ -333,7 +333,7 @@ export function SettingsModal({
         {/* Content layout */}
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           {/* Category Rail */}
-          <nav className="veyloria-scroll flex shrink-0 gap-1 overflow-x-auto border-b border-[#21334A] bg-[#131d2e] p-2 md:w-56 md:flex-col md:overflow-y-auto md:border-r md:border-b-0">
+          <nav className="veyloria-scroll mobile-scroll-x flex shrink-0 gap-1 border-b border-[#21334A] bg-[#131d2e] p-2 md:mobile-scroll md:w-56 md:flex-col md:border-r md:border-b-0">
             {TABS.map((item) => (
               <button
                 key={item.id}
@@ -352,7 +352,7 @@ export function SettingsModal({
           </nav>
 
           {/* Active Category Panel */}
-          <div className="veyloria-scroll min-h-0 flex-1 overflow-y-auto p-4">
+          <div className="veyloria-scroll mobile-scroll min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
             {tab === 'controls' && (
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">

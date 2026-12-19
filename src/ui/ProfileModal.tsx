@@ -94,7 +94,7 @@ export function ProfileModal({ user, onUserUpdated, onClose }: ProfileModalProps
           </button>
         </div>
 
-        <div className="veyloria-scroll min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="veyloria-scroll mobile-scroll min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
           {err && <div className="mb-3 rounded-lg border border-[#EF777E]/60 bg-[#EF777E]/15 px-3 py-2 text-xs text-[#EF777E]">{err}</div>}
           {msg && <div className="mb-3 rounded-lg border border-[#57C995]/60 bg-[#57C995]/15 px-3 py-2 text-xs text-[#57C995]">{msg}</div>}
 

@@ -44,19 +44,20 @@ export function WorldSelectScreen({
   };
 
   return (
-    <div className="safe-top safe-bottom safe-x flex h-[100dvh] w-full flex-col items-center justify-start overflow-x-hidden overflow-y-auto bg-[#0b1017] p-3 text-slate-100 sm:justify-center sm:p-4">
-      <div className="w-full max-w-4xl overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d131c] shadow-2xl">
+    <div className="mobile-scroll safe-top safe-bottom safe-x fixed inset-0 bg-[#0b1017] text-slate-100">
+      <div className="flex min-h-full w-full flex-col items-center p-3 py-5 sm:p-5">
+      <div className="my-auto w-full max-w-4xl shrink-0 overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d131c] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
-          <div>
-            <h1 className="font-display text-lg font-bold text-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="min-w-0">
+            <h1 className="font-display text-base font-bold text-white sm:text-lg">
               Realamor · {creating ? 'Create World Map' : 'Choose World'}
             </h1>
-            <p className="text-[11px] text-slate-400">
+            <p className="truncate text-[11px] text-slate-400">
               Playing as <span className="text-amber-300">{character.appearance.name}</span>
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {!creating && (
               <button
                 type="button"
@@ -261,6 +262,7 @@ export function WorldSelectScreen({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

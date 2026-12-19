@@ -66,7 +66,7 @@ export function NpcShopModal({
           </div>
         </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 sm:grid-cols-2">
+        <div className="mobile-scroll grid min-h-0 flex-1 grid-cols-1 gap-4 p-3.5 pb-6 sm:grid-cols-2 sm:p-4">
           {/* Buy column */}
           <div className="flex flex-col gap-2">
             <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -106,7 +106,7 @@ export function NpcShopModal({
             <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Sell from Backpack
             </h3>
-            <div className="flex max-h-72 flex-col gap-1.5 overflow-y-auto pr-1">
+            <div className="flex flex-col gap-1.5 pr-1 sm:max-h-72 sm:overflow-y-auto">
               {sellable.length === 0 ? (
                 <div className="rounded-md border border-slate-800 bg-slate-950/60 p-4 text-center text-xs text-slate-500">
                   No extra materials to sell yet.

@@ -442,7 +442,7 @@ export function Hud({
 
       {/* Mobile More Actions dropdown */}
       {showMoreMenu && (
-        <div className="clay-panel-dark fixed top-16 right-2 z-40 grid w-56 grid-cols-3 gap-2 p-3 text-[11px] font-bold text-slate-100 lg:hidden">
+        <div className="clay-panel-dark mobile-scroll fixed top-16 right-2 z-40 grid max-h-[76dvh] w-56 grid-cols-3 gap-2 p-3 text-[11px] font-bold text-slate-100 lg:hidden">
           <button
             type="button"
             onClick={() => { onToggleMount(); setShowMoreMenu(false); }}
@@ -513,7 +513,7 @@ export function Hud({
 
       {/* Boss Summon drawer */}
       {showBossMenu && (
-        <div className="clay-panel-dark fixed top-16 right-3 z-40 w-[min(320px,92vw)] p-4 text-xs text-slate-200">
+        <div className="clay-panel-dark mobile-scroll fixed top-16 right-3 z-40 max-h-[76dvh] w-[min(320px,92vw)] p-4 text-xs text-slate-200">
           <div className="mb-3 flex items-center justify-between border-b border-slate-700/70 pb-2">
             <h2 className="font-display text-sm font-semibold text-white">Boss Encounters</h2>
             <button
@@ -561,7 +561,7 @@ export function Hud({
 
       {/* Controls popover */}
       {showControls && (
-        <div className="clay-panel-dark fixed top-16 right-3 z-40 w-[min(320px,92vw)] p-4 text-xs text-slate-200">
+        <div className="clay-panel-dark mobile-scroll fixed top-16 right-3 z-40 max-h-[76dvh] w-[min(320px,92vw)] p-4 text-xs text-slate-200">
           <div className="mb-2.5 flex items-center justify-between border-b border-slate-700/70 pb-2">
             <h2 className="font-display text-sm font-semibold text-white">Controls</h2>
             <button

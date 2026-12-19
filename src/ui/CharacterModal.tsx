@@ -85,7 +85,7 @@ export function CharacterModal({ appearance, onSave, onClose }: CharacterModalPr
           </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto p-4 sm:grid-cols-[160px_1fr]">
+        <div className="mobile-scroll grid min-h-0 flex-1 gap-4 p-3.5 pb-6 sm:grid-cols-[160px_1fr] sm:p-4">
           <div className="flex flex-col items-center gap-3">
             <CharacterPreviewCanvas
               appearance={draft}

@@ -104,10 +104,10 @@ export function LoginScreen({
   };
 
   return (
-    <div className="safe-top safe-bottom safe-x relative flex h-[100dvh] w-full items-center justify-center overflow-x-hidden overflow-y-auto bg-[#0b1017] p-4 text-slate-100">
+    <div className="mobile-scroll safe-top safe-bottom safe-x fixed inset-0 bg-[#0b1017] text-slate-100">
       <canvas ref={bgRef} className="pointer-events-none fixed inset-0 h-full w-full" />
-
-      <div className="relative z-10 w-full max-w-md rounded-xl border border-slate-700/80 bg-[#0d131c]/90 p-6 shadow-2xl backdrop-blur-md">
+      <div className="relative z-10 flex min-h-full w-full flex-col items-center p-4">
+        <div className="my-auto w-full max-w-md shrink-0 rounded-xl border border-slate-700/80 bg-[#0d131c]/90 p-5 shadow-2xl backdrop-blur-md sm:p-6">
         <div className="mb-5 text-center">
           <h1 className="font-display text-3xl font-bold tracking-tight text-white">Realamor</h1>
           <p className="mt-1 text-xs text-slate-400">
@@ -198,6 +198,7 @@ export function LoginScreen({
         <p className="mt-4 text-center text-[10px] text-slate-500">
           Profiles, characters, and worlds are stored locally in this browser.
         </p>
+        </div>
       </div>
     </div>
   );

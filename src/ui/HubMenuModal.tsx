@@ -115,7 +115,7 @@ export function HubMenuModal({
         </div>
 
         {/* Body */}
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="mobile-scroll min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
           {tab === 'saves' && (
             <div className="flex flex-col gap-2.5">
               <p className="text-xs text-slate-400">

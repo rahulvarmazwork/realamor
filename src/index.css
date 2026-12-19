@@ -40,6 +40,22 @@
   padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
 }
 
+@utility mobile-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+@utility mobile-scroll-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+
 .font-display {
   font-family: 'Fredoka', system-ui, sans-serif;
 }
