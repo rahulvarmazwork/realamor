@@ -70,7 +70,16 @@ You wake on the surface of a procedurally generated world. Above you: biomes, we
 
 ## 🎮 Screenshots & Gameplay
 
-> 📸 *No in-game screenshots have been captured yet — the game renders procedurally to canvas, so grabs need a running build.*
+### 🖼️ Project Media
+
+| | |
+|:---:|:---:|
+| ![Realamor showcase](assets/showcase.jpg) | ![Realamor artwork](assets/showcase-alt.jpg) |
+| *Project artwork* | *Project artwork* |
+
+### 📸 In-Game Screenshots
+
+> ⏳ *No in-game screenshots have been captured yet — the game renders procedurally to canvas, so grabs need a running build.*
 
 **To add screenshots:** run `npm run dev`, play a session, and drop captures into `docs/screenshots/`, then uncomment the blocks below.
 
