@@ -1,0 +1,6 @@
+{
+  "name": "Realamora",
+  "description": "A procedural 2D sandbox survival game where you explore biomes, mine ores, collect drops, build structures, and delve deeper beneath the earth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
