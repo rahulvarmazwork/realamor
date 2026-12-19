@@ -6,7 +6,7 @@
 
 **A 2D tile-based sandbox adventure** where you mine, craft, fish, farm, summon bosses, and explore living procedural worlds — solo or with up to 4 friends in real-time co-op.
 
-![Key Art — Sunlit voxel meadow](assets/keyart.jpg)
+![REALAMOR — Landing](assets/landing.png)
 
 [![GitHub stars](https://img.shields.io/github/stars/rahulvarmazwork/realamor?style=flat-square&logo=github)](https://github.com/rahulvarmazwork/realamor/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/rahulvarmazwork/realamor?style=flat-square&logo=github)](https://github.com/rahulvarmazwork/realamor/forks)
@@ -70,51 +70,19 @@ You wake on the surface of a procedurally generated world. Above you: biomes, we
 
 ## 🎮 Screenshots & Gameplay
 
-### 🖼️ Project Media
+### 🖼️ Authentic Screenshots
 
-| | |
+| Landing page | Main menu |
 |:---:|:---:|
-| ![Realamor showcase](assets/showcase.jpg) | ![Realamor artwork](assets/showcase-alt.jpg) |
-| *Project artwork* | *Project artwork* |
+| ![Landing page](assets/landing.png) | ![Main menu](assets/main-menu.png) |
+| *Play as Guest / Create Account / Sign In* | *Play Solo, Play Online, Friends, Settings, Missions, Achievements, Profile* |
 
-### 📸 In-Game Screenshots
+| Character creation | Gameplay |
+|:---:|:---:|
+| ![Character creation](assets/character-creation.png) | ![Gameplay](assets/gameplay.png) |
+| *Combat class, vanity outfit, appearance & color customization* | *Inventory, health/mana bars, hotbar, world exploration* |
 
-> ⏳ *No in-game screenshots have been captured yet — the game renders procedurally to canvas, so grabs need a running build.*
-
-**To add screenshots:** run `npm run dev`, play a session, and drop captures into `docs/screenshots/`, then uncomment the blocks below.
-
-<details>
-<summary><b>📷 Screenshot placeholders</b></summary>
-
-### 1. Main gameplay
-<!-- ![Realamor gameplay](docs/screenshots/gameplay.png) -->
-`docs/screenshots/gameplay.png` — surface exploration with HUD
-
-### 2. World exploration
-<!-- ![Biome showcase](docs/screenshots/biomes.png) -->
-`docs/screenshots/biomes.png` — biome variety (forest, desert, mushroom caverns…)
-
-### 3. Character customization
-<!-- ![Character creator](docs/screenshots/character.png) -->
-`docs/screenshots/character.png` — class & appearance selection
-
-### 4. Building & crafting
-<!-- ![Crafting](docs/screenshots/crafting.png) -->
-`docs/screenshots/crafting.png` — inventory, hotbar and crafting stations
-
-### 5. Combat & bosses
-<!-- ![Boss fight](docs/screenshots/boss.png) -->
-`docs/screenshots/boss.png` — boss encounter with health bar
-
-### 6. Mobile interface
-<!-- ![Mobile](docs/screenshots/mobile.png) -->
-`docs/screenshots/mobile.png` — touch controls & virtual joystick
-
-### 7. Multiplayer
-<!-- ![Multiplayer](docs/screenshots/multiplayer.png) -->
-`docs/screenshots/multiplayer.png` — co-op room with chat & presence
-
-</details>
+![Gameplay screenshot](assets/screenshot-5.png)
 
 ---
 
