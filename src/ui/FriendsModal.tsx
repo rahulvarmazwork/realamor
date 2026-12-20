@@ -151,7 +151,7 @@ export function FriendsModal({
                     type="text"
                     value={searchQ}
                     onChange={(e) => setSearchQ(e.target.value)}
-                    placeholder="Search username, ID, or code (RM-...)"
+                    placeholder="Friend code (RM-...), ID, or friend's name"
                     className="w-full rounded-lg border border-[#21334A] bg-[#18263A] py-2 pr-3 pl-9 text-xs text-white focus:border-[#66D9E8] focus:outline-none"
                   />
                 </div>
@@ -159,6 +159,9 @@ export function FriendsModal({
                   Search
                 </button>
               </form>
+              <p className="text-[10px] text-[#AAB8CA]">
+                For privacy, players&apos; real names stay hidden until you become friends or enter the same room.
+              </p>
               <div className="flex flex-col gap-2">
                 {results.map((p) => {
                   const isFriend = user.friends.some((f) => f.id === p.id);
@@ -169,7 +172,11 @@ export function FriendsModal({
                       <div className="flex items-center gap-3">
                         {renderAvatar(p.avatarId)}
                         <div>
-                          <div className="text-xs font-bold">{p.username} <span className="font-mono-num text-[10px] text-[#AAB8CA]">Lv.{p.level}</span></div>
+                          <div className="flex items-center gap-1.5 text-xs font-bold">
+                            <span>{p.username}</span>
+                            {p.nameHidden && <span className="rounded bg-[#21334A] px-1.5 py-0.5 text-[9px] font-semibold text-[#AAB8CA]">Name hidden</span>}
+                            <span className="font-mono-num text-[10px] text-[#AAB8CA]">Lv.{p.level}</span>
+                          </div>
                           <div className="flex items-center gap-1.5 text-[10px]">
                             <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: st.color }} />
                             <span style={{ color: st.color }}>{st.label}</span>

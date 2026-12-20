@@ -122,19 +122,19 @@ export function TouchControls({
   if (settings.controls.showTouchControls === 'never') return null;
   if (settings.controls.showTouchControls === 'auto' && !vp.isTouch) return null;
 
-  const isLandscapePhone = vp.h < 500 && vp.w >= 500;
-  const sizeFactor = vp.isPortrait ? 0.84 : isLandscapePhone ? 0.82 : 1;
+  const isLandscapePhone = vp.h <= 520 && vp.w > vp.h;
+  const sizeFactor = vp.isPortrait ? 0.84 : isLandscapePhone ? 0.88 : 1;
   const targetBoost = settings.accessibility.largerTouchTargets ? 1.12 : 1;
 
-  const joyPx = Math.max(74, Math.round(92 * (layout.joystickSize / 100) * sizeFactor));
+  const joyPx = Math.max(72, Math.round((isLandscapePhone ? 84 : 92) * (layout.joystickSize / 100) * sizeFactor));
   const joyOpacity = Math.min(layout.joystickOpacity, settings.hud.joystickOpacity) / 100;
   const deadZoneRatio = layout.joystickDeadZone / 100;
   const sensScale = Math.max(0.4, settings.controls.joystickSensitivity / 60);
 
   // Clamp coordinates safely away from top HUD bar, bottom Hotbar dock, and left/right notch edges
   const padX = Math.max(joyPx * 0.56, 36);
-  const topSafePx = 62;
-  const bottomSafePx = vp.isPortrait ? 132 : isLandscapePhone ? 94 : 112;
+  const topSafePx = isLandscapePhone ? 52 : 62;
+  const bottomSafePx = vp.isPortrait ? 132 : isLandscapePhone ? 76 : 112;
 
   const clampCenterX = (rawPct: number, halfW: number) => {
     const raw = (rawPct / 100) * vp.w;
@@ -295,7 +295,10 @@ export function TouchControls({
         if (settings.controls.simplifiedControls && (id === 'grapple' || id === 'map' || id === 'mana')) {
           return null;
         }
-        const px = Math.max(40, Math.round(48 * (btn.size / 100) * sizeFactor * targetBoost));
+        const px = Math.max(
+          isLandscapePhone ? 42 : 40,
+          Math.min(isLandscapePhone ? 50 : 68, Math.round(48 * (btn.size / 100) * sizeFactor * targetBoost))
+        );
         const alpha = (btn.opacity / 100) * (settings.hud.actionButtonOpacity / 100);
         const isActiveMode =
           (id === 'mine' && mode === 'mine') || (id === 'build' && mode === 'place');
@@ -344,7 +347,7 @@ export function TouchControls({
           >
             {renderActionIcon(
               id,
-              `${iconSizeClass(btn.iconSize)} ${
+              `${isLandscapePhone ? (btn.iconSize === 'lg' ? 'h-5 w-5' : btn.iconSize === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4') : iconSizeClass(btn.iconSize)} ${
                 id === 'heal'
                   ? 'text-rose-300'
                   : id === 'mana'
@@ -355,7 +358,7 @@ export function TouchControls({
               }`
             )}
             <span
-              className={`mt-0.5 text-[8px] font-bold leading-none sm:text-[9px] ${
+              className={`mt-0.5 text-[8px] font-bold leading-none ${isLandscapePhone ? 'text-[7.5px]' : 'sm:text-[9px]'} ${
                 id === 'attack' ? 'text-amber-950' : 'text-slate-100'
               }`}
             >

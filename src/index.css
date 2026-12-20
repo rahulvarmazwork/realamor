@@ -270,6 +270,97 @@
   animation: slowPan 26s ease-in-out infinite;
 }
 
+/* Creative Settings Twilight-Workshop Backdrop */
+@keyframes auroraShift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.08); opacity: 0.92; }
+}
+
+@keyframes lanternFloat {
+  0%, 100% { transform: translateY(0px); opacity: 0.65; }
+  50% { transform: translateY(-10px); opacity: 1; }
+}
+
+.settings-backdrop {
+  background:
+    radial-gradient(ellipse 68% 52% at 16% 18%, rgba(86, 194, 246, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 48% at 84% 22%, rgba(167, 139, 250, 0.26) 0%, transparent 65%),
+    radial-gradient(ellipse 56% 42% at 52% 92%, rgba(251, 191, 36, 0.22) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(13, 21, 39, 0.94) 0%, rgba(17, 29, 51, 0.94) 52%, rgba(26, 33, 56, 0.95) 100%);
+}
+
+.settings-aurora {
+  animation: auroraShift 12s ease-in-out infinite;
+}
+
+.settings-lantern {
+  animation: lanternFloat 4.8s ease-in-out infinite;
+}
+
+.settings-blueprint {
+  background-color: #141f31;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(102, 217, 232, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(244, 199, 107, 0.08), transparent 40%),
+    linear-gradient(rgba(102, 217, 232, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 217, 232, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+.settings-header-art {
+  background:
+    radial-gradient(circle at 88% 30%, rgba(251, 191, 36, 0.22), transparent 45%),
+    radial-gradient(circle at 12% 20%, rgba(102, 217, 232, 0.2), transparent 42%),
+    linear-gradient(90deg, #1b2d47 0%, #203152 55%, #2b3556 100%);
+}
+
+/* Mobile landscape compact HUD & icon sizing */
+@media (max-height: 520px) and (orientation: landscape) {
+  .landscape-hud-top {
+    padding-top: max(0.25rem, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 0.25rem !important;
+  }
+  .landscape-hud-badge {
+    padding: 0.25rem 0.6rem !important;
+    border-radius: 14px !important;
+    gap: 0.125rem !important;
+  }
+  .landscape-toolbar-btn {
+    height: 1.85rem !important;
+    width: 1.85rem !important;
+    border-radius: 0.6rem !important;
+  }
+  .landscape-toolbar-btn svg {
+    height: 0.95rem !important;
+    width: 0.95rem !important;
+  }
+  .landscape-hotbar-wrap {
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px)) !important;
+    gap: 0.18rem !important;
+  }
+  .landscape-hotbar-bar {
+    max-width: 396px !important;
+    padding: 0.2rem !important;
+    gap: 0.2rem !important;
+    border-radius: 14px !important;
+  }
+  .landscape-hotbar-vitals {
+    max-width: 396px !important;
+  }
+  .landscape-hotbar-icon {
+    max-height: 1.35rem !important;
+    max-width: 1.35rem !important;
+  }
+  .landscape-vital-svg {
+    height: 10px !important;
+    width: 11px !important;
+  }
+  .landscape-minimap-canvas {
+    height: 52px !important;
+    width: 104px !important;
+  }
+}
+
 /* Accessibility visual modes */
 html[data-colorblind='deuteranopia'] body {
   filter: hue-rotate(-14deg) saturate(1.12);

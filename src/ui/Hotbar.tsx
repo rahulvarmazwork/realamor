@@ -20,7 +20,7 @@ interface HotbarProps {
 function ClayHeart({ fill, idx }: { fill: 'full' | 'half' | 'empty'; idx: number }) {
   const clipId = `clay-heart-${idx}-${fill}`;
   return (
-    <svg viewBox="0 0 16 15" aria-hidden="true" className="h-[11px] w-[12px] shrink-0 drop-shadow-[0_1px_0_rgba(0,0,0,0.45)] sm:h-[15px] sm:w-[16px]">
+    <svg viewBox="0 0 16 15" aria-hidden="true" className="landscape-vital-svg h-[11px] w-[12px] shrink-0 drop-shadow-[0_1px_0_rgba(0,0,0,0.45)] sm:h-[15px] sm:w-[16px]">
       <path
         d="M8 14L6.8 12.9C2.7 9.2 0.5 7.2 0.5 4.4C0.5 2.2 2.2 0.5 4.4 0.5C5.7 0.5 7 1.1 8 2.2C9 1.1 10.3 0.5 11.6 0.5C13.8 0.5 15.5 2.2 15.5 4.4C15.5 7.2 13.3 9.2 9.2 12.9L8 14Z"
         fill="#2b141a"
@@ -49,7 +49,7 @@ function ClayHeart({ fill, idx }: { fill: 'full' | 'half' | 'empty'; idx: number
 
 function ClayManaDrop({ filled }: { filled: boolean }) {
   return (
-    <svg viewBox="0 0 13 15" aria-hidden="true" className="h-[11px] w-[10px] shrink-0 drop-shadow-[0_1px_0_rgba(0,0,0,0.45)] sm:h-[15px] sm:w-[13px]">
+    <svg viewBox="0 0 13 15" aria-hidden="true" className="landscape-vital-svg h-[11px] w-[10px] shrink-0 drop-shadow-[0_1px_0_rgba(0,0,0,0.45)] sm:h-[15px] sm:w-[13px]">
       <path
         d="M6.5 1C6.5 1 1 7.2 1 10.3C1 12.9 3.5 14.5 6.5 14.5C9.5 14.5 12 12.9 12 10.3C12 7.2 6.5 1 6.5 1Z"
         fill={filled ? '#38bdf8' : '#172536'}
@@ -89,7 +89,7 @@ export function Hotbar({
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-1 px-1.5 sm:gap-1.5 sm:px-2"
+      className="landscape-hotbar-wrap pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-1 px-1.5 sm:gap-1.5 sm:px-2"
       style={{
         paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))',
         paddingLeft: 'max(0.375rem, env(safe-area-inset-left, 0px))',
@@ -103,7 +103,7 @@ export function Hotbar({
 
       {/* Classic sandbox Hearts + Mana + emerald strip directly above hotbar */}
       {(hasVitals || hasMana) && (
-        <div className="flex w-full max-w-[548px] flex-col gap-0.5 px-0.5 sm:gap-1 sm:px-1">
+        <div className="landscape-hotbar-vitals flex w-full max-w-[548px] flex-col gap-0.5 px-0.5 sm:gap-1 sm:px-1">
           <div className="flex items-center justify-between gap-2 overflow-hidden">
             {/* Left: Clay Heart Row */}
             {showHealth && hasVitals ? (
@@ -159,7 +159,7 @@ export function Hotbar({
       )}
 
       {/* Responsive raised claymorphic hotbar — all 10 slots fit visibly even on 320px portrait phones */}
-      <div className="pointer-events-auto clay-hud-dock grid w-full max-w-[548px] grid-cols-10 gap-0.5 rounded-2xl p-1 sm:gap-1.5 sm:p-1.5">
+      <div className="landscape-hotbar-bar pointer-events-auto clay-hud-dock grid w-full max-w-[548px] grid-cols-10 gap-0.5 rounded-2xl p-1 sm:gap-1.5 sm:p-1.5">
         {slots.map((slot, idx) => {
           const isSelected = idx === selectedSlot;
           const keyLabel = idx === 9 ? '0' : String(idx + 1);
@@ -187,7 +187,7 @@ export function Hotbar({
                     src={slot.iconUrl}
                     alt={slot.name}
                     draggable={false}
-                    className="pixelated pointer-events-none h-[68%] w-[68%] max-h-8 max-w-8"
+                    className="landscape-hotbar-icon pixelated pointer-events-none h-[68%] w-[68%] max-h-8 max-w-8"
                   />
                   {slot.count > 1 && (
                     <span

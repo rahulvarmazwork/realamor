@@ -36,7 +36,7 @@ export function Minimap({ onCanvasReady, biomeName, layerName, depthMeters }: Mi
           ref={canvasRef}
           width={160}
           height={80}
-          className="pixelated block h-[76px] w-[152px] rounded-lg border border-[#5c3a1d]/60"
+          className="landscape-minimap-canvas pixelated block h-[76px] w-[152px] rounded-lg border border-[#5c3a1d]/60"
         />
       </div>
       <div className="flex items-center gap-1.5 font-display text-[11px] font-bold text-amber-100 drop-shadow-[0_2px_2px_rgba(0,0,0,0.95)]">

@@ -18,6 +18,18 @@ const DATA_DIR = path.resolve(process.cwd(), '.data');
 const DB_PATH = path.resolve(DATA_DIR, 'veyloria_db.json');
 const MAX_ROOM_PLAYERS = 5;
 const MAX_TILE_DELTAS = 8000;
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_LOCKOUT_MS = 30_000;
+const loginLockouts = new Map<string, { attempts: number; lockedUntil: number; lastSeen: number }>();
+
+function pruneLoginLockouts(now: number): void {
+  if (loginLockouts.size < 500) return;
+  for (const [k, v] of loginLockouts.entries()) {
+    if (v.lockedUntil <= now && now - v.lastSeen > 10 * 60_000) {
+      loginLockouts.delete(k);
+    }
+  }
+}
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;
 
 type PresenceStatus = 'online' | 'playing' | 'away' | 'dnd' | 'offline';
@@ -368,11 +380,41 @@ function addNotification(user: UserRecord, notif: Omit<NotificationRecord, 'id' 
   pushToUser(user.id, { type: 'notification', notification: rec });
 }
 
-function toPublicSummary(user: UserRecord) {
+function getActiveRoomId(userId: string): string | null {
+  const sockets = userSockets.get(userId);
+  if (!sockets || sockets.size === 0) return null;
+  for (const ws of sockets) {
+    const client = liveClients.get(ws);
+    if (client?.roomId) return client.roomId;
+  }
+  return null;
+}
+
+function areInSameRoom(userAId: string, userBId: string): boolean {
+  const roomA = getActiveRoomId(userAId);
+  if (!roomA) return false;
+  const roomB = getActiveRoomId(userBId);
+  return Boolean(roomB && roomA === roomB);
+}
+
+function canSeePlayerName(viewer: UserRecord, target: UserRecord): boolean {
+  if (viewer.id === target.id) return true;
+  if (viewer.friends.includes(target.id)) return true;
+  return areInSameRoom(viewer.id, target.id);
+}
+
+function maskedPlayerName(user: UserRecord): string {
+  const suffix = user.friendCode.replace(/^RM-/, '').slice(-4) || 'XXXX';
+  return `Player ${suffix}`;
+}
+
+function toPublicSummary(user: UserRecord, viewer?: UserRecord) {
   const presence = getEffectivePresence(user);
+  const canSee = viewer ? canSeePlayerName(viewer, user) : false;
   return {
     id: user.id,
-    username: user.username,
+    username: canSee ? user.username : maskedPlayerName(user),
+    nameHidden: !canSee,
     isGuest: user.isGuest,
     friendCode: user.friendCode,
     avatarId: user.avatarId,
@@ -392,15 +434,15 @@ function toPrivateMe(user: UserRecord) {
   const friends = user.friends
     .map((id) => db.users[id])
     .filter((u): u is UserRecord => Boolean(u))
-    .map(toPublicSummary);
+    .map((u) => toPublicSummary(u, user));
   const incomingRequests = user.incomingRequests
     .map((id) => db.users[id])
     .filter((u): u is UserRecord => Boolean(u))
-    .map(toPublicSummary);
+    .map((u) => toPublicSummary(u, user));
   const outgoingRequests = user.outgoingRequests
     .map((id) => db.users[id])
     .filter((u): u is UserRecord => Boolean(u))
-    .map(toPublicSummary);
+    .map((u) => toPublicSummary(u, user));
 
   return {
     id: user.id,
@@ -431,14 +473,30 @@ function toPrivateMe(user: UserRecord) {
   };
 }
 
-function toRoomSummary(room: RoomRecord) {
+function toRoomSummary(room: RoomRecord, viewer?: UserRecord) {
   const liveCount = roomSockets.get(room.id)?.size ?? 0;
+  const hostUser = db.users[room.hostId];
+  const canSeeHost = Boolean(
+    viewer &&
+      (viewer.id === room.hostId ||
+        (hostUser && canSeePlayerName(viewer, hostUser)) ||
+        getActiveRoomId(viewer.id) === room.id)
+  );
+  const safeHostUsername = canSeeHost
+    ? room.hostUsername
+    : hostUser
+      ? maskedPlayerName(hostUser)
+      : 'Host';
+  const safeRoomName =
+    !canSeeHost && hostUser && room.name.toLowerCase().includes(hostUser.usernameLower)
+      ? `${safeHostUsername}'s Realm`
+      : room.name;
   return {
     id: room.id,
     code: room.code,
-    name: room.name,
+    name: safeRoomName,
     hostId: room.hostId,
-    hostUsername: room.hostUsername,
+    hostUsername: safeHostUsername,
     isPrivate: room.isPrivate,
     seed: room.seed,
     worldSize: room.worldSize,
@@ -604,8 +662,10 @@ app.post('/api/auth/register', (req: Request, res: Response) => {
 
 app.post('/api/auth/login', (req: Request, res: Response) => {
   const ip = req.ip || 'local';
-  if (!allowRate(`login:${ip}`, 25, 60_000)) {
-    res.status(429).json({ error: 'Too many login attempts. Please wait a minute.' });
+  const now = Date.now();
+  pruneLoginLockouts(now);
+  if (!allowRate(`login:${ip}`, 40, 60_000)) {
+    res.status(429).json({ error: 'Too many login requests. Please wait a minute.', retryAfterSec: 60 });
     return;
   }
   const identifier = sanitizeText(req.body?.identifier ?? req.body?.email ?? '', 120).toLowerCase();
@@ -614,13 +674,53 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
     res.status(400).json({ error: 'Enter your username/email and password.' });
     return;
   }
+
+  const lockKey = `${ip}:${identifier}`;
+  const current = loginLockouts.get(lockKey);
+  if (current && current.lockedUntil > now) {
+    const retryAfterSec = Math.max(1, Math.ceil((current.lockedUntil - now) / 1000));
+    res.status(429).json({
+      error: `Too many wrong passwords. Please wait ${retryAfterSec}s before trying again.`,
+      retryAfterSec,
+      lockedUntil: current.lockedUntil,
+      attemptsRemaining: 0,
+      maxAttempts: MAX_LOGIN_ATTEMPTS,
+    });
+    return;
+  }
+  if (current && current.lockedUntil > 0 && current.lockedUntil <= now) {
+    loginLockouts.delete(lockKey);
+  }
+
   const user = Object.values(db.users).find(
     (u) => !u.isGuest && (u.emailLower === identifier || u.usernameLower === identifier)
   );
   if (!user || !verifyPassword(password, user.passwordSalt, user.passwordHash)) {
-    res.status(401).json({ error: 'Invalid credentials.' });
+    const prevAttempts = loginLockouts.get(lockKey)?.attempts ?? 0;
+    const attempts = prevAttempts + 1;
+    if (attempts >= MAX_LOGIN_ATTEMPTS) {
+      const lockedUntil = now + LOGIN_LOCKOUT_MS;
+      loginLockouts.set(lockKey, { attempts, lockedUntil, lastSeen: now });
+      res.status(429).json({
+        error: '5 wrong password attempts. Login is locked for 30 seconds.',
+        retryAfterSec: Math.ceil(LOGIN_LOCKOUT_MS / 1000),
+        lockedUntil,
+        attemptsRemaining: 0,
+        maxAttempts: MAX_LOGIN_ATTEMPTS,
+      });
+      return;
+    }
+    loginLockouts.set(lockKey, { attempts, lockedUntil: 0, lastSeen: now });
+    const attemptsRemaining = MAX_LOGIN_ATTEMPTS - attempts;
+    res.status(401).json({
+      error: `Invalid username, email, or password. ${attemptsRemaining} attempt${attemptsRemaining === 1 ? '' : 's'} left before a 30s lock.`,
+      attemptsRemaining,
+      maxAttempts: MAX_LOGIN_ATTEMPTS,
+    });
     return;
   }
+
+  loginLockouts.delete(lockKey);
   const token = createSession(user.id);
   res.json({ token, user: toPrivateMe(user) });
 });
@@ -632,15 +732,18 @@ app.post('/api/auth/guest', (req: Request, res: Response) => {
     return;
   }
   const existingGuestId = sanitizeText(req.body?.guestId, 40);
-  const username = sanitizeText(req.body?.username, 20) || `Guest_${crypto.randomInt(100, 999)}`;
+  const username = sanitizeText(req.body?.username, 20);
   const avatarId = sanitizeText(req.body?.avatarId, 24) || 'knight';
+
+  if (!USERNAME_RE.test(username)) {
+    res.status(400).json({ error: 'Please choose a player name (2–20 characters) before entering.' });
+    return;
+  }
 
   if (existingGuestId && db.users[existingGuestId] && db.users[existingGuestId].isGuest) {
     const existing = db.users[existingGuestId];
-    if (USERNAME_RE.test(username)) {
-      existing.username = username;
-      existing.usernameLower = username.toLowerCase();
-    }
+    existing.username = username;
+    existing.usernameLower = username.toLowerCase();
     existing.avatarId = avatarId;
     existing.lastSeenAt = Date.now();
     scheduleSave();
@@ -649,9 +752,8 @@ app.post('/api/auth/guest', (req: Request, res: Response) => {
     return;
   }
 
-  const safeName = USERNAME_RE.test(username) ? username : `Guest_${crypto.randomInt(100, 999)}`;
   const user = createUserRecord({
-    username: safeName,
+    username,
     email: '',
     passwordSalt: '',
     passwordHash: '',
@@ -840,14 +942,13 @@ app.get('/api/users/search', requireAuth, (req: AuthedRequest, res: Response) =>
     .filter((u) => {
       if (u.id === user.id) return false;
       if (user.blocked.includes(u.id) || u.blocked.includes(user.id)) return false;
-      return (
-        u.usernameLower.includes(q) ||
-        u.id.toLowerCase() === q ||
-        u.friendCode.toLowerCase() === q
-      );
+      const exactIdOrCode =
+        u.id.toLowerCase() === q || u.friendCode.toLowerCase() === q;
+      const canMatchName = canSeePlayerName(user, u) && u.usernameLower.includes(q);
+      return exactIdOrCode || canMatchName;
     })
     .slice(0, 15)
-    .map(toPublicSummary);
+    .map((u) => toPublicSummary(u, user));
   res.json({ users: results });
 });
 
@@ -860,16 +961,16 @@ app.get('/api/users/:userId/profile', requireAuth, (req: AuthedRequest, res: Res
   }
   const isFriend = me.friends.includes(target.id);
   if (target.privacy === 'private' && target.id !== me.id) {
-    res.json({ profile: { ...toPublicSummary(target), private: true } });
+    res.json({ profile: { ...toPublicSummary(target, me), private: true } });
     return;
   }
   if (target.privacy === 'friends' && !isFriend && target.id !== me.id) {
-    res.json({ profile: { ...toPublicSummary(target), private: true } });
+    res.json({ profile: { ...toPublicSummary(target, me), private: true } });
     return;
   }
   res.json({
     profile: {
-      ...toPublicSummary(target),
+      ...toPublicSummary(target, me),
       stats: target.stats,
       achievements: target.achievements,
       badges: target.badges,
@@ -893,7 +994,7 @@ app.post('/api/friends/request', requireAuth, (req: AuthedRequest, res: Response
     (u) =>
       u.id.toLowerCase() === targetQuery ||
       u.friendCode.toLowerCase() === targetQuery ||
-      u.usernameLower === targetQuery
+      (areInSameRoom(me.id, u.id) && u.usernameLower === targetQuery)
   );
   if (!target || target.id === me.id) {
     res.status(404).json({ error: 'Player not found.' });
@@ -929,13 +1030,14 @@ app.post('/api/friends/request', requireAuth, (req: AuthedRequest, res: Response
     return;
   }
 
+  const senderLabel = canSeePlayerName(target, me) ? me.username : maskedPlayerName(me);
   me.outgoingRequests.push(target.id);
   target.incomingRequests.push(me.id);
   addNotification(target, {
     type: 'friend_request',
     fromUserId: me.id,
-    fromUsername: me.username,
-    message: `${me.username} sent you a friend request.`,
+    fromUsername: senderLabel,
+    message: `${senderLabel} (${me.friendCode}) sent you a friend request.`,
   });
   scheduleSave();
   res.json({ user: toPrivateMe(me) });
@@ -1005,13 +1107,14 @@ app.post('/api/friends/report', requireAuth, (req: AuthedRequest, res: Response)
 });
 
 // --- Leaderboard ---
-app.get('/api/leaderboard', requireAuth, (_req: AuthedRequest, res: Response) => {
+app.get('/api/leaderboard', requireAuth, (req: AuthedRequest, res: Response) => {
+  const viewer = req.user!;
   const ranked = Object.values(db.users)
     .filter((u) => u.privacy !== 'private')
     .sort((a, b) => b.xp - a.xp || b.stats.bossesDefeated - a.stats.bossesDefeated)
     .slice(0, 25)
     .map((u) => ({
-      ...toPublicSummary(u),
+      ...toPublicSummary(u, viewer),
       xp: u.xp,
       bossesDefeated: u.stats.bossesDefeated,
       achievementsCount: u.achievements.length,
@@ -1026,7 +1129,7 @@ app.get('/api/rooms', requireAuth, (req: AuthedRequest, res: Response) => {
     .filter((r) => !r.isPrivate || r.hostId === me.id || r.invitedUserIds.includes(me.id))
     .sort((a, b) => b.createdAt - a.createdAt)
     .slice(0, 30)
-    .map(toRoomSummary);
+    .map((r) => toRoomSummary(r, me));
   res.json({ rooms });
 });
 
@@ -1069,7 +1172,7 @@ app.post('/api/rooms', requireAuth, (req: AuthedRequest, res: Response) => {
   me.stats.worldsExplored += 1;
   evaluateBadges(me);
   scheduleSave();
-  res.status(201).json({ room: toRoomSummary(room) });
+  res.status(201).json({ room: toRoomSummary(room, me) });
 });
 
 app.post('/api/rooms/join', requireAuth, (req: AuthedRequest, res: Response) => {
@@ -1096,7 +1199,7 @@ app.post('/api/rooms/join', requireAuth, (req: AuthedRequest, res: Response) => 
   me.stats.coopRoomsJoined += 1;
   evaluateBadges(me);
   scheduleSave();
-  res.json({ room: toRoomSummary(room) });
+  res.json({ room: toRoomSummary(room, me) });
 });
 
 app.post('/api/rooms/:roomId/invite', requireAuth, (req: AuthedRequest, res: Response) => {

@@ -38,6 +38,7 @@ export interface OnlineNotification {
 export interface PublicPlayer {
   id: string;
   username: string;
+  nameHidden?: boolean;
   isGuest: boolean;
   friendCode: string;
   avatarId: string;
@@ -109,6 +110,33 @@ export interface LeaderboardEntry extends PublicPlayer {
   achievementsCount: number;
 }
 
+export class ApiError extends Error {
+  status: number;
+  retryAfterSec?: number;
+  attemptsRemaining?: number;
+  maxAttempts?: number;
+  lockedUntil?: number;
+
+  constructor(
+    message: string,
+    status: number,
+    meta?: {
+      retryAfterSec?: number;
+      attemptsRemaining?: number;
+      maxAttempts?: number;
+      lockedUntil?: number;
+    }
+  ) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.retryAfterSec = meta?.retryAfterSec;
+    this.attemptsRemaining = meta?.attemptsRemaining;
+    this.maxAttempts = meta?.maxAttempts;
+    this.lockedUntil = meta?.lockedUntil;
+  }
+}
+
 const GUEST_ID_KEY = 'veyloria_guest_id_v1';
 
 class OnlineClient {
@@ -166,9 +194,20 @@ class OnlineClient {
     const start = performance.now();
     const res = await fetch(path, { ...init, headers });
     this.pingMs = Math.max(1, Math.round(performance.now() - start));
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as {
+      error?: string;
+      retryAfterSec?: number;
+      attemptsRemaining?: number;
+      maxAttempts?: number;
+      lockedUntil?: number;
+    };
     if (!res.ok) {
-      throw new Error((data as { error?: string }).error || `Request failed (${res.status})`);
+      throw new ApiError(data.error || `Request failed (${res.status})`, res.status, {
+        retryAfterSec: data.retryAfterSec,
+        attemptsRemaining: data.attemptsRemaining,
+        maxAttempts: data.maxAttempts,
+        lockedUntil: data.lockedUntil,
+      });
     }
     return data as T;
   }

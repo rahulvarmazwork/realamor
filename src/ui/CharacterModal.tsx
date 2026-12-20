@@ -56,10 +56,12 @@ function SwatchRow({
 
 export function CharacterModal({ appearance, onSave, onClose }: CharacterModalProps) {
   const [draft, setDraft] = useState<CharacterAppearance>({ ...appearance });
+  const isNameValid = draft.name.trim().length >= 2;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSave({ ...draft, tunicColor: draft.shirtColor, name: draft.name.trim() || 'Explorer' });
+    if (!isNameValid) return;
+    onSave({ ...draft, tunicColor: draft.shirtColor, name: draft.name.trim() });
     onClose();
   };
 
@@ -194,7 +196,8 @@ export function CharacterModal({ appearance, onSave, onClose }: CharacterModalPr
               </button>
               <button
                 type="submit"
-                className="rounded-md bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400"
+                disabled={!isNameValid}
+                className="rounded-md bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Apply Look
               </button>

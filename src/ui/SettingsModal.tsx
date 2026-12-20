@@ -293,22 +293,71 @@ export function SettingsModal({
 
   return (
     <div
-      className="safe-top safe-bottom safe-x fixed inset-0 z-50 flex items-center justify-center bg-[#090d16]/75 p-2 backdrop-blur-xs sm:p-4"
+      className="settings-backdrop safe-top safe-bottom safe-x fixed inset-0 z-50 flex items-center justify-center overflow-hidden p-2 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
+      {/* Ambient floating aurora blobs & glowing voxel firefly lanterns */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="settings-aurora absolute -top-24 -left-20 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
+        <div className="settings-aurora absolute top-1/4 -right-24 h-80 w-80 rounded-full bg-violet-400/20 blur-3xl" style={{ animationDelay: '-4s' }} />
+        <div className="settings-aurora absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-amber-400/18 blur-3xl" style={{ animationDelay: '-7s' }} />
+
+        {/* Decorative floating voxel skyline silhouette along bottom edge */}
+        <svg
+          viewBox="0 0 1200 180"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-32 w-full opacity-30 sm:h-44"
+        >
+          <path
+            d="M0 180 L0 120 L60 120 L60 90 L130 90 L130 130 L210 130 L210 70 L250 70 L250 50 L290 50 L290 70 L330 70 L330 120 L460 120 L460 100 L560 100 L560 135 L680 135 L680 85 L760 85 L760 115 L890 115 L890 60 L930 60 L930 40 L970 40 L970 60 L1020 60 L1020 110 L1120 110 L1120 125 L1200 125 L1200 180 Z"
+            fill="#0a1221"
+          />
+          <rect x="262" y="64" width="12" height="14" rx="2" fill="#ffd15c" opacity="0.7" />
+          <rect x="942" y="54" width="12" height="14" rx="2" fill="#ffd15c" opacity="0.75" />
+          <rect x="706" y="102" width="10" height="12" rx="2" fill="#66d9e8" opacity="0.65" />
+          <rect x="92" y="104" width="10" height="10" rx="2" fill="#6fd65a" opacity="0.55" />
+        </svg>
+
+        {/* Glowing floating sky lanterns / stars */}
+        {[
+          { left: '8%', top: '18%', color: '#ffd15c', delay: '0s', size: 6 },
+          { left: '22%', top: '72%', color: '#66d9e8', delay: '-1.5s', size: 5 },
+          { left: '76%', top: '14%', color: '#ffd15c', delay: '-2.6s', size: 7 },
+          { left: '91%', top: '58%', color: '#a78bfa', delay: '-0.8s', size: 6 },
+          { left: '46%', top: '12%', color: '#6fd65a', delay: '-3.4s', size: 5 },
+          { left: '64%', top: '82%', color: '#ffd15c', delay: '-1.9s', size: 5 },
+        ].map((l, idx) => (
+          <span
+            key={idx}
+            className="settings-lantern absolute rounded-sm"
+            style={{
+              left: l.left,
+              top: l.top,
+              width: l.size,
+              height: l.size,
+              backgroundColor: l.color,
+              boxShadow: `0 0 12px 3px ${l.color}88`,
+              animationDelay: l.delay,
+            }}
+          />
+        ))}
+      </div>
+
       <div
         onClick={(e) => e.stopPropagation()}
-        className="clay-panel-dark flex h-[92dvh] w-full max-w-5xl flex-col overflow-hidden text-[#F4F6FA]"
+        className="clay-panel-dark relative z-10 flex h-[92dvh] w-full max-w-5xl flex-col overflow-hidden text-[#F4F6FA]"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#21334A] bg-[#18263A] px-4 py-3">
+        {/* Header with warm workshop sky gradient */}
+        <div className="settings-header-art flex items-center justify-between border-b border-[#385074] px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <Sliders className="h-5 w-5 text-[#66D9E8]" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#66D9E8]/50 bg-[#0e1a2c]/70 shadow-inner">
+              <Sliders className="h-4.5 w-4.5 text-[#66D9E8]" />
+            </div>
             <div>
               <h2 className="font-display text-base font-bold tracking-wide text-[#F4F6FA]">
                 REALAMOR SETTINGS
               </h2>
-              <p className="text-[11px] text-[#AAB8CA]">
+              <p className="text-[11px] text-[#B8C7DB]">
                 Every change applies immediately and saves automatically
               </p>
             </div>
@@ -322,7 +371,7 @@ export function SettingsModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-[#AAB8CA] hover:bg-[#21334A] hover:text-white"
+              className="clay-btn rounded-xl border border-white/15 bg-[#121e33]/75 p-1.5 text-[#CBD5E1] hover:bg-[#21334A] hover:text-white"
               aria-label="Close settings"
             >
               <X className="h-5 w-5" />
@@ -333,16 +382,16 @@ export function SettingsModal({
         {/* Content layout */}
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           {/* Category Rail */}
-          <nav className="veyloria-scroll mobile-scroll-x flex shrink-0 gap-1 border-b border-[#21334A] bg-[#131d2e] p-2 md:mobile-scroll md:w-56 md:flex-col md:border-r md:border-b-0">
+          <nav className="veyloria-scroll mobile-scroll-x flex shrink-0 gap-1 border-b border-[#2a3f5c] bg-[#111b2c]/95 p-2 md:mobile-scroll md:w-56 md:flex-col md:border-r md:border-b-0">
             {TABS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-all ${
                   tab === item.id
-                    ? 'border border-[#66D9E8]/60 bg-[#21334A] text-[#66D9E8]'
-                    : 'border border-transparent text-[#AAB8CA] hover:bg-[#18263A] hover:text-[#F4F6FA]'
+                    ? 'border border-[#66D9E8]/70 bg-gradient-to-r from-[#213c5c] to-[#1a2e47] text-[#66D9E8] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
+                    : 'border border-transparent text-[#AAB8CA] hover:bg-[#18263A]/85 hover:text-[#F4F6FA]'
                 }`}
               >
                 {item.icon}
@@ -351,8 +400,8 @@ export function SettingsModal({
             ))}
           </nav>
 
-          {/* Active Category Panel */}
-          <div className="veyloria-scroll mobile-scroll min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
+          {/* Active Category Panel with subtle blueprint & aurora texture */}
+          <div className="veyloria-scroll mobile-scroll settings-blueprint min-h-0 flex-1 p-3.5 pb-6 sm:p-4">
             {tab === 'controls' && (
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">

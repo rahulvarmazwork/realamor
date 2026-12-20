@@ -96,7 +96,7 @@ export function Hud({
   return (
     <>
       <div
-        className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3"
+        className="landscape-hud-top pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3"
         style={{
           paddingTop: 'max(0.5rem, env(safe-area-inset-top, 0px))',
           paddingLeft: 'max(0.5rem, env(safe-area-inset-left, 0px))',
@@ -106,7 +106,7 @@ export function Hud({
       >
         {/* Top-left: Compact clay game badge + quiet metadata (hearts & mana live above hotbar) */}
         <div
-          className="pointer-events-auto clay-hud-dock flex min-w-0 max-w-[54vw] flex-col gap-0.5 px-2.5 py-1.5 sm:max-w-none sm:gap-1 sm:px-3.5 sm:py-2"
+          className="landscape-hud-badge pointer-events-auto clay-hud-dock flex min-w-0 max-w-[54vw] flex-col gap-0.5 px-2.5 py-1.5 sm:max-w-none sm:gap-1 sm:px-3.5 sm:py-2"
           style={{ opacity: settings.hud.uiTransparency / 100 }}
         >
           <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
@@ -217,7 +217,7 @@ export function Hud({
                 onClick={onOpenInventory}
                 title="Backpack & Crafting"
                 aria-label="Open backpack and crafting"
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-amber-300 hover:bg-slate-700/80"
+                className="landscape-toolbar-btn flex h-9 w-9 items-center justify-center rounded-xl text-amber-300 hover:bg-slate-700/80"
               >
                 <Backpack className="h-4 w-4" />
               </button>
@@ -230,7 +230,7 @@ export function Hud({
                 }}
                 title="More actions"
                 aria-label="More actions"
-                className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
+                className={`landscape-toolbar-btn flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
                   showMoreMenu ? 'bg-slate-700 text-white' : 'text-slate-200 hover:bg-slate-700/80'
                 }`}
               >
@@ -241,7 +241,7 @@ export function Hud({
                 onClick={onOpenSettings}
                 title="Settings & HUD Editor"
                 aria-label="Open settings"
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-sky-300 hover:bg-slate-700/80"
+                className="landscape-toolbar-btn flex h-9 w-9 items-center justify-center rounded-xl text-sky-300 hover:bg-slate-700/80"
               >
                 <Settings className="h-4 w-4" />
               </button>
@@ -250,7 +250,7 @@ export function Hud({
                 onClick={onOpenMenu}
                 title="World Menu"
                 aria-label="Open world menu"
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-200 hover:bg-slate-700/80"
+                className="landscape-toolbar-btn flex h-9 w-9 items-center justify-center rounded-xl text-slate-200 hover:bg-slate-700/80"
               >
                 <Menu className="h-4 w-4" />
               </button>
